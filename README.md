@@ -104,6 +104,45 @@ python -m unittest
 They check that a more open eye gets a higher score and that invalid landmark
 input is rejected.
 
+## Stage 2: collect facial features
+
+The collection tool records only derived feature values and consented participant
+labels; it does not save webcam images or video.
+
+```powershell
+python collect_facial_features.py --participant person01 --label alert --duration 20
+python collect_facial_features.py --participant person01 --label eye_closed --duration 20
+python collect_facial_features.py --participant person01 --label yawning --duration 20
+python collect_facial_features.py --participant person01 --label distraction --duration 20
+```
+
+Repeat the sessions with different participants. Record `eye_closed` safely with
+eyes closed while stationary and not while driving.
+
+Train and evaluate a small window-based classifier:
+
+```powershell
+python train_facial_features.py
+```
+
+The trainer performs leave-one-participant-out evaluation when at least two
+participants are available, preventing frames from the same person from leaking
+between training and testing.
+
+## Optional external eye-state data
+
+The following command streams a bounded sample from the public closed/open-eye
+dataset under the ODC Attribution License. It does not save raw source images:
+
+```powershell
+python extract_external_eye_data.py --max-rows 5000
+python train_facial_features.py training_data\external_features.csv
+```
+
+External images are not the same as in-cabin driver footage. They should be used
+only as supplementary eye-state data and evaluated separately from real local
+recordings.
+
 ## Limitations
 
 This exercise cannot tell whether a person is drowsy. A single closed-eye
