@@ -143,6 +143,39 @@ External images are not the same as in-cabin driver footage. They should be used
 only as supplementary eye-state data and evaluated separately from real local
 recordings.
 
+## Prototype sustained-eye-closure alert
+
+Run the alert prototype on a recorded video:
+
+```powershell
+python drowsiness_alert.py test_videos\driver_microsleep2_annotated.mp4 --alert-seconds 1
+```
+
+The script writes an annotated video and frame-level CSV report. The alert fires
+after either the estimated eye aspect ratio stays below the configured threshold
+for the selected duration or PERCLOS exceeds the configured percentage in the
+selected time window. Alerts have a configurable cooldown to prevent repeated
+notifications. The default is a 2-second sustained closure or 40% PERCLOS over
+60 seconds, with a 5-second cooldown.
+
+This is an experimental indicator only, not a drowsiness classifier or
+vehicle-safety device.
+
+The included public test video is from the
+[Simuletic Driver Drowsiness Monitoring Dataset](https://huggingface.co/datasets/Simuletic/Driver_Drowsiness_Monitoring_Detection_Dataset)
+and is licensed under CC BY-NC-SA 4.0. Attribute Simuletic, identify changes,
+and keep derivative test content under the applicable ShareAlike terms.
+
+## Desktop prototype application
+
+Launch the interactive desktop application (combines live webcam or test video,
+your trained `.joblib` model, sustained-closure/PERCLOS alerts, audio alarm, and
+a simulated vehicle-speed gate):
+
+```powershell
+python driverguard_app.py
+```
+
 ## Limitations
 
 This exercise cannot tell whether a person is drowsy. A single closed-eye
